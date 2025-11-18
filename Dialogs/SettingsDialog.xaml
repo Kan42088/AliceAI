@@ -1,0 +1,184 @@
+<Window x:Class="AliceAI.Dialogs.SettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="clr-namespace:AliceAI.Models"
+        Title="Cài đặt" 
+        Height="500" 
+        Width="600"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0" 
+                  Text="Cài đặt Speech-to-Text" 
+                  FontSize="18" 
+                  FontWeight="Bold"
+                  Margin="0,0,0,20"/>
+
+        <!-- Settings Content -->
+        <StackPanel Grid.Row="1">
+            <!-- STT Provider Selection -->
+            <TextBlock Text="Phương thức nhận diện giọng nói:" 
+                      FontSize="14" 
+                      FontWeight="SemiBold"
+                      Margin="0,0,0,10"/>
+
+            <ComboBox x:Name="ProviderComboBox" 
+                     Margin="0,0,0,20"
+                     SelectionChanged="ProviderComboBox_SelectionChanged"
+                     DisplayMemberPath="DisplayName"/>
+
+            <!-- Azure Speech Settings -->
+            <Border x:Name="AzureSettingsPanel" 
+                   Visibility="Collapsed" 
+                   Margin="0,0,0,20"
+                   Padding="15"
+                   Background="#F5F5F5"
+                   BorderBrush="#CCCCCC"
+                   BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Azure Speech Service" 
+                              FontSize="14" 
+                              FontWeight="SemiBold"
+                              Margin="0,0,0,10"/>
+                    <TextBlock Text="Miễn phí: 5 giờ/tháng" 
+                              FontSize="12" 
+                              Foreground="Green"
+                              Margin="0,0,0,5"/>
+                    <TextBlock Text="📝 Hướng dẫn: Xem file ONLINE_STT_SETUP.md" 
+                              FontSize="11" 
+                              Foreground="Gray"
+                              TextWrapping="Wrap"
+                              Margin="0,0,0,10"/>
+                    <TextBlock Text="API Key:" 
+                              FontSize="12" 
+                              Margin="0,0,0,5"/>
+                    <PasswordBox x:Name="AzureApiKeyBox" 
+                                FontSize="12" 
+                                Padding="5"
+                                Margin="0,0,0,10"/>
+                    <TextBlock Text="Region (ví dụ: eastasia, southeastasia):" 
+                              FontSize="12" 
+                              Margin="0,0,0,5"/>
+                    <TextBox x:Name="AzureRegionBox" 
+                            Text="eastasia"
+                            FontSize="12" 
+                            Padding="5"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Google Cloud Speech Settings -->
+            <Border x:Name="GoogleSettingsPanel" 
+                   Visibility="Collapsed" 
+                   Margin="0,0,0,20"
+                   Padding="15"
+                   Background="#F5F5F5"
+                   BorderBrush="#CCCCCC"
+                   BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Google Cloud Speech-to-Text" 
+                              FontSize="14" 
+                              FontWeight="SemiBold"
+                              Margin="0,0,0,10"/>
+                    <TextBlock Text="Miễn phí: 60 phút/tháng" 
+                              FontSize="12" 
+                              Foreground="Green"
+                              Margin="0,0,0,5"/>
+                    <TextBlock Text="📝 Hướng dẫn: Xem file ONLINE_STT_SETUP.md" 
+                              FontSize="11" 
+                              Foreground="Gray"
+                              TextWrapping="Wrap"
+                              Margin="0,0,0,10"/>
+                    <TextBlock Text="API Key:" 
+                              FontSize="12" 
+                              Margin="0,0,0,5"/>
+                    <PasswordBox x:Name="GoogleApiKeyBox" 
+                                FontSize="12" 
+                                Padding="5"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Windows Speech Recognition Info -->
+            <Border x:Name="WindowsSettingsPanel" 
+                   Visibility="Visible" 
+                   Margin="0,0,0,20"
+                   Padding="15"
+                   Background="#E3F2FD"
+                   BorderBrush="#2196F3"
+                   BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Windows Speech Recognition" 
+                              FontSize="14" 
+                              FontWeight="SemiBold"
+                              Margin="0,0,0,10"/>
+                    <TextBlock Text="✅ Hoàn toàn miễn phí và offline" 
+                              FontSize="12" 
+                              Margin="0,0,0,5"/>
+                    <TextBlock Text="✅ Hỗ trợ Windows ARM64" 
+                              FontSize="12" 
+                              Margin="0,0,0,5"/>
+                    <TextBlock Text="⚠️ Cần cài đặt Speech Recognition Language Pack" 
+                              FontSize="12" 
+                              Foreground="Orange"
+                              Margin="0,0,0,5"/>
+                    <TextBlock Text="📝 Hướng dẫn: Settings > Language > Speech > Download" 
+                              FontSize="11" 
+                              Foreground="Gray"
+                              TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <!-- VOSK Info -->
+            <Border x:Name="VoskSettingsPanel" 
+                   Visibility="Collapsed" 
+                   Margin="0,0,0,20"
+                   Padding="15"
+                   Background="#FFF3E0"
+                   BorderBrush="#FF9800"
+                   BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="VOSK (Offline)" 
+                              FontSize="14" 
+                              FontWeight="SemiBold"
+                              Margin="0,0,0,10"/>
+                    <TextBlock Text="❌ Không hỗ trợ Windows ARM64" 
+                              FontSize="12" 
+                              Foreground="Red"
+                              Margin="0,0,0,5"/>
+                    <TextBlock Text="✅ Chỉ hỗ trợ Windows x64" 
+                              FontSize="12" 
+                              Margin="0,0,0,5"/>
+                    <TextBlock Text="⚠️ Cần tải VOSK model Tiếng Việt" 
+                              FontSize="12" 
+                              Foreground="Orange"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" 
+                   Orientation="Horizontal" 
+                   HorizontalAlignment="Right">
+            <Button Content="Hủy" 
+                   Click="CancelButton_Click" 
+                   Padding="20,10"
+                   Margin="0,0,10,0"
+                   MinWidth="100"/>
+            <Button Content="Lưu" 
+                   Click="SaveButton_Click" 
+                   Padding="20,10"
+                   MinWidth="100"
+                   Background="#2196F3"
+                   Foreground="White"
+                   BorderThickness="0"
+                   Cursor="Hand"/>
+        </StackPanel>
+    </Grid>
+</Window>
+
